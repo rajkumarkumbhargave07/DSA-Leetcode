@@ -22,7 +22,14 @@ class Solution {
 
 
 /*
-if you don't use dummy node, need to take care of edge case where slow==head
-if(fast==null)
-    return head.next;
+Algorithm - O(n) time, O(1) space
+
+1) Create a dummy node before head.
+2) Initialize fast and slow at dummy.
+3) Move fast (n + 1) steps ahead.
+4) This creates a gap of n nodes between fast and slow.
+5) Move both pointers until fast reaches null.
+6) Slow now points to the node before the target node.
+7) Remove the target node: slow.next = slow.next.next
+8) Return dummy.next.
 */
