@@ -1,0 +1,18 @@
+class Solution {
+    public int[] arrayChange(int[] nums, int[][] operations) {
+        HashMap<Integer, Integer> map = new HashMap<>(nums.length * 2);
+
+        for (int i = 0; i < nums.length; i++) {
+            map.put(nums[i], i);
+        }
+
+        for (int[] op : operations) {
+            int oldVal = op[0], newVal= op[1];
+            int index = map.remove(oldVal);
+            nums[index] = newVal;
+            map.put(newVal, index);
+        }
+
+        return nums;
+    }
+}
